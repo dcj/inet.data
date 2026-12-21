@@ -1,0 +1,34 @@
+{;; src/clojure, not src: the Java and Ragel sources live beside it and are
+ ;; compiled rather than packed as source.
+ :paths ["src/clojure" "resources"]
+
+ :deps {org.clojure/clojure {:mvn/version "1.12.8"}
+        com.dcj/hier-set    {:mvn/version "1.2.1"}}
+
+ :aliases
+ {;; byteable and abracad are OPTIONAL: inet.data.s11n.byteable and
+  ;; inet.data.s11n.abracad are the only namespaces that need them, and
+  ;; upstream kept them out of the dependency list on purpose, since a
+  ;; consumer of inet.data.ip should not acquire Avro. They are named here so
+  ;; the build can load those two namespaces to document them, and in :test so
+  ;; the suite can exercise them.
+  :optional {:extra-deps {byteable/byteable        {:mvn/version "0.2.0"}
+                          com.damballa/abracad     {:mvn/version "0.4.13"}}}
+
+  :build {:deps {io.github.clojure/tools.build {:git/tag "v0.10.10" :git/sha "deedd62"}
+                 slipset/deps-deploy {:mvn/version "0.2.2"}
+                 com.dcj/codox-md {:mvn/version "0.4.0"}
+                 com.dcj/build-provenance {:mvn/version "0.2.0"}
+                 byteable/byteable {:mvn/version "0.2.0"}
+                 com.damballa/abracad {:mvn/version "0.4.13"}}
+          :ns-default build}
+
+  ;; target/classes carries the compiled Java that inet.data.ip and
+  ;; inet.data.dns import. `clojure -T:build ci` generates and compiles it
+  ;; before running the suite; a bare `clojure -M:test` needs
+  ;; `clojure -T:build javac` first.
+  :test {:extra-paths ["test" "dev-resources" "target/classes"]
+         :extra-deps {lambdaisland/kaocha   {:mvn/version "1.91.1392"}
+                      byteable/byteable     {:mvn/version "0.2.0"}
+                      com.damballa/abracad  {:mvn/version "0.4.13"}}
+         :main-opts ["-m" "kaocha.runner" "--config-file" "tests.edn"]}}}

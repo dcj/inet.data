@@ -1,6 +1,33 @@
+<!--
+SPDX-FileCopyrightText: 2012-2015 Marshall Bockrath-Vandegrift & Damballa, Inc.
+SPDX-FileCopyrightText: 2026 Clark Communications Corporation
+SPDX-License-Identifier: EPL-1.0
+-->
+
 # inet.data
 
-[![Build Status](https://secure.travis-ci.org/damballa/inet.data.png)](http://travis-ci.org/damballa/inet.data)
+[![Clojars Project](https://img.shields.io/clojars/v/com.dcj/inet.data.svg)](https://clojars.org/com.dcj/inet.data)
+[![md-docs](https://img.shields.io/badge/md--docs-included-green)](https://github.com/dcj/codox-md)
+[![build-provenance](https://img.shields.io/badge/build--provenance-included-blue)](https://github.com/dcj/build-provenance)
+
+A fork of [llasram/inet.data](https://github.com/llasram/inet.data), published as `com.dcj/inet.data` so that [`com.dcj/util-json`](https://github.com/dcj/util) has a resolvable dependency. The source is upstream 0.5.7, which was the last release there, in 2015.
+
+`deps.edn`:
+
+```clojure
+{:deps {com.dcj/inet.data {:mvn/version "0.5.9"}}}
+```
+
+`byteable` and `abracad` are optional, and needed only by `inet.data.s11n.byteable` and `inet.data.s11n.abracad`.
+
+## Building
+
+`src/ragel` holds two Ragel grammars that generate Java parsers, so a build needs Ragel on PATH:
+
+```bash
+brew install ragel
+clojure -T:build ci
+```
 
 Inet.data is a library for modeling various Internet-related conceptual
 entities as *data*, supporting applications which are *about* the modeled

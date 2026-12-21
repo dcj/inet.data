@@ -1,0 +1,12 @@
+version = 1
+
+# A fork of llasram/inet.data. Upstream's copyright stands; EPL-1.0 section 4
+# forbids removing it. The second notice covers this fork's own changes.
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = [
+  "2012-2015 Marshall Bockrath-Vandegrift & Damballa, Inc.",
+  "2026 Clark Communications Corporation",
+]
+SPDX-License-Identifier = "EPL-1.0"
