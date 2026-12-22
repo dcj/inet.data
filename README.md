@@ -7,6 +7,7 @@ SPDX-License-Identifier: EPL-1.0
 # inet.data
 
 [![Clojars Project](https://img.shields.io/clojars/v/com.dcj/inet.data.svg)](https://clojars.org/com.dcj/inet.data)
+[![cljdoc](https://cljdoc.org/badge/com.dcj/inet.data)](https://cljdoc.org/d/com.dcj/inet.data/CURRENT)
 [![md-docs](https://img.shields.io/badge/md--docs-included-green)](https://github.com/dcj/codox-md)
 [![build-provenance](https://img.shields.io/badge/build--provenance-included-blue)](https://github.com/dcj/build-provenance)
 
